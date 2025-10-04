@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "YTChat",
+  "version": "1.0",
+  "description": "Chat with YouTube video transcripts using a powerful AI backend.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "http://localhost:8000/*",
+    "https://ytchat-backend.onrender.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "YTChat - Chat with YouTube Video"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ytchat-extension@example.com", 
+      "strict_min_version": "109.0"
+    }
+  },
+  "data_collection_permissions": {
+    "description": "YTChat sends the YouTube video ID and your question to a backend server to retrieve transcript information and generate AI answers. It does not collect any personal identifying information.",
+    "origins": [
+      "https://www.youtube.com/*",
+      "http://localhost:8000/*",
+      "https://ytchat-backend.onrender.com/*"
+    ]
+  }
+}
